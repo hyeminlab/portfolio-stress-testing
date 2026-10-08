@@ -6,7 +6,7 @@ A quantitative risk-management project examining the resilience of diversified m
 
 ## Research Motivation (Synergy with Factor Alpha Generation)
 
-While actively developing and passing mathematical alpha expressions during the **WorldQuant BRAIN International Quant Championship (IQC) 2026 (Stage 02)**, I heavily focused on extracting statistical anomalies from large-scale corporate fundamental datasets. For instance, I successfully implemented expressions targeting asset mispricing based on multi-day historical Z-scores of balance sheet and income statement dynamics (e.g., formulations capturing intangible asset overvaluation like `-1 * ts_zscore(goodwill / sales, 500)`).
+While actively developing and passing mathematical alpha expressions during the WorldQuant BRAIN International Quant Championship (IQC) 2026 (Stage 02), I heavily focused on extracting statistical anomalies from large-scale corporate fundamental datasets. For instance, I successfully implemented expressions targeting asset mispricing based on multi-day historical Z-scores of balance sheet and income statement dynamics (e.g., formulations capturing intangible asset overvaluation like `-1 * ts_zscore(goodwill / sales, 500)`).
 
 Through this rigorous competitive process, I recognized a critical structural limitation inherent in cross-sectional alpha generation platforms: they operate in macro-level silos. While simulators efficiently generate traditional, aggregated performance metrics—such as the Sharpe Ratio, Turnover, and generic Maximum Drawdown (MDD)—they heavily restrict customized downstream risk modeling and non-linear risk diagnostics under shifting macroeconomic regimes.
 

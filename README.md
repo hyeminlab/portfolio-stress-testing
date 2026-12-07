@@ -1,25 +1,34 @@
 # Multi-Asset Portfolio Stress Testing & Macro Risk Analysis
 
-A quantitative risk-management project examining the resilience of diversified multi-asset portfolios across contrasting macroeconomic stress regimes. The analysis extends beyond aggregate backtesting by evaluating time-varying volatility, cross-asset correlation instability, historical tail losses, and volatility-responsive allocation.
+A quantitative finance research project examining the resilience of multi-asset portfolios across historical macroeconomic stress regimes. The study compares static and dynamic asset allocation strategies through rolling volatility, cross-asset correlations, maximum drawdown, Historical Value at Risk (VaR), and Expected Shortfall (ES).
+
+---
+## Key Findings
+
+- Expanding the asset universe increased annualized returns from **11.02% to 16.12%**, while maximum drawdown worsened from **-22.63% to -29.03%**.
+- Dynamic inverse-volatility allocation reduced maximum drawdown by **3.28 percentage points** relative to the extended fixed portfolio.
+- The 2022 monetary tightening cycle weakened traditional stock-bond diversification as equity and Treasury correlations shifted toward positive territory.
+- Historical Expected Shortfall provided complementary insights into the severity of portfolio tail losses beyond VaR.
+---
+
+## Research Motivation
+
+During my participation in the WorldQuant BRAIN International Quant Championship (IQC) 2026, Stage 02, I developed quantitative alpha signals using corporate fundamental data and statistical transformations.
+
+This experience motivated me to explore a complementary question: how do investment strategies behave under changing macroeconomic conditions, particularly when historical diversification relationships weaken?
+
+To investigate this question, I independently developed a Python-based multi-asset portfolio stress-testing framework. The project evaluates portfolio performance during historical liquidity shocks and inflationary regimes, combining conventional performance metrics with rolling risk diagnostics, Historical Value at Risk (VaR), and Expected Shortfall (ES).
+
+The objective is to connect quantitative investment research with portfolio risk management and examine the trade-offs between return enhancement, diversification, and downside risk.
 
 ---
 
-## Research Motivation (Synergy with Factor Alpha Generation)
-
-While actively developing and passing mathematical alpha expressions during the WorldQuant BRAIN International Quant Championship (IQC) 2026 (Stage 02), I heavily focused on extracting statistical anomalies from large-scale corporate fundamental datasets. For instance, I successfully implemented expressions targeting asset mispricing based on multi-day historical Z-scores of balance sheet and income statement dynamics (e.g., formulations capturing intangible asset overvaluation like `-1 * ts_zscore(goodwill / sales, 500)`).
-
-Through this rigorous competitive process, I recognized a critical structural limitation inherent in cross-sectional alpha generation platforms: they operate in macro-level silos. While simulators efficiently generate traditional, aggregated performance metrics—such as the Sharpe Ratio, Turnover, and generic Maximum Drawdown (MDD)—they heavily restrict customized downstream risk modeling and non-linear risk diagnostics under shifting macroeconomic regimes.
-
-To bridge this crucial analytical gap between **Alpha Sourcing** and **Institutional Risk Architecture**, I independently engineered this Python-based multi-asset stress-testing framework. The core objective of this project is to construct an autonomous risk engine capable of ingesting arbitrary tactical strategies or synthetic portfolio returns, subsequently exposing them to historical liquidity crunches and inflationary macro shocks. By computing complementary tail-risk metrics—specifically **95% Historical Value at Risk (VaR)** and **95% Expected Shortfall (ES)**—this framework serves as an independent validation layer for evaluating the downside boundaries of diversified capital allocation. The 95% confidence level is used for transparent portfolio comparison, while the Basel market-risk framework applies Expected Shortfall at a 97.5% one-tailed confidence level for regulatory capital calculations.
-
----
-
-## Objective
-- Synthesize a diversified asset portfolio and evaluate its empirical performance from 2020 to 2026.
-- Quantify portfolio tail risk under varying macroeconomic regimes (e.g., liquidity shocks vs. inflationary rate-hike cycles).
-- Empirically illustrate how the diversification benefits assumed by static mean-variance allocation can weaken when cross-asset correlations shift during inflationary stress.
-- Implement a dynamic inverse-volatility allocation strategy to examine whether volatility-responsive rebalancing can reduce portfolio drawdowns and tail-loss severity.
-
+## Research Objectives
+- Construct and evaluate diversified multi-asset portfolios using historical market data.
+- Quantify portfolio downside risk across contrasting macroeconomic stress regimes, including the COVID-19 liquidity shock and the 2022 monetary tightening cycle.
+- Examine how time-varying cross-asset correlations affect the diversification benefits of static asset allocation.
+- Evaluate whether dynamic inverse-volatility allocation can mitigate portfolio drawdowns and historical tail losses.
+  
 ---
 
 ## Portfolio Architecture
@@ -35,11 +44,24 @@ The framework evaluates three distinct progressive asset allocation strategies:
 ---
 
 ## Methodology & Core Metrics
-1. **Annualized Geometric Return:** Captured compounded growth normalized on a 252-day trading year.
-2. **Annualized Volatility:** Quantified asset price dispersion applying the square-root-of-time rule ($\sigma \times \sqrt{252}$).
-3. **Maximum Drawdown (MDD):** Measured the peak-to-trough decline to evaluate worst-case scenario wealth destruction.
-4. **95% Historical Value at Risk (VaR):** Determined the threshold daily loss at a 95% confidence level.
-5. **95% Historical Expected Shortfall (ES):** Calculated the average daily return among observations falling below the 95% Historical VaR threshold. This metric measures the severity of losses beyond VaR and is reported at the 95% level for consistency with the portfolio comparison framework. It should not be interpreted as a direct regulatory Basel capital measure, which uses a 97.5% one-tailed ES under the internal models approach.
+
+1. **Annualized Geometric Return (CAGR):** Measures compounded portfolio growth on an annualized basis, assuming 252 trading days per year.
+
+2. **Annualized Volatility:** Measures the standard deviation of daily portfolio returns, annualized using the square-root-of-time rule.
+
+3. **Maximum Drawdown (MDD):** Measures the largest peak-to-trough decline in cumulative portfolio value over the observation period.
+
+4. **95% Historical Value at Risk (VaR):** Estimates the fifth percentile of the empirical daily return distribution.
+
+5. **95% Historical Expected Shortfall (ES):** Estimates the average daily return in the lower 5% tail of the empirical return distribution.
+
+6. **Rolling Correlation:** Evaluates time-varying relationships between asset returns using a 60-trading-day rolling window.
+
+7. **Rolling Volatility:** Measures changes in realized risk using a 60-trading-day rolling window.
+
+VaR, ES, and maximum drawdown are reported using a negative-return convention. More negative values indicate greater downside risk.
+
+The historical 95% ES used in this project is intended for comparative portfolio analysis and should not be interpreted as a full Basel regulatory capital measure.
 
 ---
 
@@ -50,15 +72,15 @@ The table below highlights how the core 3-asset mixed portfolio reacted across d
 
 | Metric | Total Period (2020-2026) | COVID-19 Shock (2020.02 - 2020.04) | Inflation Shock (2022.01 - 2022.12) |
 | :--- | :---: | :---: | :---: |
-| **Period Return** | [Full Period Return] | [COVID Return] | -15.96% |
+| **Period Return** | - | - | -15.96% |
 | **Annualized Volatility** | **11.63%** | 24.43% | 13.91% |
 | **Maximum Drawdown (MDD)** | **-22.63%** | -14.41% | -21.86% |
 | **95% Daily VaR** | **-1.12%** | -2.75% | -1.35% |
-| **95% Expected Shortfall (ES)** | **-1.68%** | [calculated COVID ES] | [calculated 2022 ES] |
+| **95% Expected Shortfall (ES)** | **-1.68%** | - | - |
 
 *Standalone Asset Vulnerability (Full-Period MDD reference):* SPY: **-33.72%** | GLD: **-22.00%** | TLT: **-48.35%**
 
-### 2. Strategy Optimization Scoreboard (The Core Comparison)
+### 2. Comparative Portfolio Performance
 The table below maps the complete progression from the baseline portfolio to asset universe expansion and dynamic algorithmic optimization:
 
 | Portfolio Architecture | Annualized Return | Annualized Volatility | Maximum Drawdown (MDD) | 95% Daily VaR | 95% Daily ES |
@@ -72,7 +94,7 @@ The table below maps the complete progression from the baseline portfolio to ass
 ## Advanced Algorithmic & Macro Diagnostics
 
 ### 1. The Asset Universe Expansion Trade-off
-Adding concentrated exposure to the high-volatility growth stock **PLTR** and the industrial precious-metal ETF **SLV** increased the portfolio’s annualized return by **5.10 percentage points** relative to the baseline over the observed sample. However, this higher return was accompanied by materially greater downside risk: Maximum Drawdown deteriorated from **-22.63% to -29.03%**, while 95% Expected Shortfall declined from **-1.68% to -2.02%**. The result illustrates the return–risk trade-off created by adding concentrated satellite exposures to an otherwise diversified portfolio.
+Adding concentrated exposure to the high-volatility growth stock **PLTR** and the industrial precious-metal ETF **SLV** increased the portfolio’s annualized return by **5.10 percentage points** relative to the baseline over the observed sample. However, this higher return was accompanied by materially greater downside risk: Maximum Drawdown deteriorated from **-22.63% to -29.03%**, while 95% Expected Shortfall became more negative, moving from -1.68% to -2.02%, indicating greater tail-loss severity. The result illustrates the return–risk trade-off created by adding concentrated satellite exposures to an otherwise diversified portfolio.
 
 ### 2. Dynamic Tail-Risk Mitigation via Inverse-Volatility Allocation
 Transitioning from a static asset mix to a dynamic inverse-volatility allocation reduced the influence of assets experiencing elevated realized volatility. Relative to the Extended Fixed Portfolio, the strategy improved Maximum Drawdown by **3.28 percentage points**, from **-29.03% to -25.75%**, and reduced 95% Expected Shortfall from **-2.02% to -1.73%**. These results indicate partial tail-risk mitigation over the observed sample, although the strategy did not eliminate drawdown risk and should not be interpreted as evidence of universal outperformance.
@@ -88,47 +110,75 @@ The **60-day rolling volatility** analysis illustrates that realized portfolio r
 
 ---
 
-## Tech Stack & Libraries
-- **Language:** Python
-- **Data Source:** Yahoo Finance API (`yfinance`)
-- **Data Engineering:** `pandas`, `numpy`
+## Technologies and Data
+
+- **Programming Language:** Python
+- **Research Environment:** Jupyter Notebook
+- **Market Data:** Yahoo Finance (accessed via `yfinance`)
+- **Data Analysis:** `pandas`, `numpy`
 - **Visualization:** `matplotlib`
 
 ## Repository Structure
-- `Project_01_Stress_Testing.ipynb`: 
-Core Jupyter Notebook containing data sourcing,
-portfolio construction,
-dynamic inverse-volatility weighting,
-rolling risk diagnostics,
-and historical tail-risk calculations.
-- `README.md`: Institutional-grade research documentation and macro risk diagnostics.
+
+- `Project_01_Stress_Testing.ipynb` — Portfolio construction, historical backtesting, rolling risk diagnostics, and tail-risk estimation.
+- `images/` — Visualizations and empirical results.
+- `README.md` — Research objectives, methodology, findings, and limitations.
 
 ---
-## Images
-# 1. 3대 개별 자산 취약성(Individual Asset Vulnerability) 
-![SPY Stock Price](./images/no1.SPY_stock_price.png)
-![Individual Stand-alone MDD](./images/no3.drawdown_comparison.png)
+## Visualizations
 
-# 2. 1. Macro Regime Breakdown Summary 
+### 1. Individual Asset Performance and Drawdowns
+
+![SPY Stock Price](./images/no1.SPY_stock_price.png)
+![Individual Asset Drawdowns](./images/no3.drawdown_comparison.png)
+
+### 2. Macroeconomic Stress Regime Analysis
+
 ![Macro Regime Analysis](./images/no4.macro_regime_analysis.jpeg)
 
-# 3. 2. Strategy Optimization Scoreboard 
+### 3. Comparative Portfolio Performance
+
 ![Cumulative Returns Comparison](./images/no2.culmulative_returns_comparison.png)
 ![Extended Portfolio Risk Summary](./images/no7.extended_portfolio_risk_summary.jpeg)
 ![Static vs Dynamic Inverse-Volatility Allocation](./images/no8.static_portfolio_vs_dyanmic_risk_parity.jpeg)
 
-# 4. The 2022 Inflationary Regime: Structural Correlation Breakdown 
-![Correlation Breakdown](./images/no5.correlation_breakdown.png)
+### 4. Stock–Bond Correlation Dynamics
 
-# 5. Risk Dynamics & Volatility Clustering 
-![Portfolio Risk Dynamics](./images/no6.portfolio_risk_dynamics.png)
+![Rolling Correlation](./images/no5.correlation_breakdown.png)
+
+### 5. Portfolio Risk Dynamics
+
+![Rolling Portfolio Volatility](./images/no6.portfolio_risk_dynamics.png)
 
 ---
 ## Limitations
 
-- The analysis is based on a relatively short sample beginning in 2020 and therefore covers only a limited number of macroeconomic regimes.
-- Historical VaR and Expected Shortfall are estimated from realized returns and do not constitute full regulatory Basel capital models.
-- The dynamic allocation is an inverse-volatility strategy rather than a full covariance-based risk-parity optimization.
-- Results may be sensitive to the selected assets, lookback window, rebalancing frequency, and transaction-cost assumptions.
-- The analysis is retrospective and does not guarantee comparable performance under future market conditions.
-- The analysis assumes frictionless execution and does not explicitly model transaction costs, taxes, or market impact.
+- The historical sample covers a limited number of macroeconomic regimes and may not represent the full range of market conditions.
+- Asset selection and portfolio weights may be subject to ex-post selection bias.
+- Differences in asset listing dates and data availability may affect portfolio comparability.
+- Historical VaR and Expected Shortfall are sensitive to sample size and may be unstable over short stress windows.
+- The dynamic allocation strategy uses inverse volatility rather than full covariance-based risk-parity optimization.
+- Results may be sensitive to the volatility lookback window, asset universe, and rebalancing frequency.
+- The backtest assumes frictionless execution and does not explicitly incorporate transaction costs, taxes, or market impact.
+- Historical performance does not guarantee comparable results under future market conditions.
+
+---
+
+## Reproducibility
+
+### Installation
+
+```bash
+pip install pandas numpy matplotlib yfinance jupyter
+```
+
+### Running the Analysis
+
+1. Open `Project_01_Stress_Testing.ipynb` in Jupyter Notebook.
+2. Install the required Python libraries.
+3. Run the notebook cells sequentially.
+4. Review the portfolio performance metrics and risk visualizations.
+
+Results may vary depending on the data retrieval date and
+historical price adjustments.
+

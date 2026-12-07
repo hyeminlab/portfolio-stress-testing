@@ -32,8 +32,8 @@ The objective is to connect quantitative investment research with portfolio risk
 ---
 
 ## Portfolio Architecture
-To avoid look-ahead bias, portfolio weights are lagged by one trading day before being applied to realized returns.
-The framework evaluates three distinct progressive asset allocation strategies:
+To mitigate look-ahead bias, portfolio weights are lagged by one trading day before being applied to realized returns.
+The framework compares three portfolio allocation strategies:
 1. **Baseline Portfolio (3 Assets):** Tactical asset mix focused on core diversification.
    - Equities (Growth): SPY (S&P 500 ETF) — 40%
    - Alternatives (Inflation Hedge): GLD (SPDR Gold Shares) — 30%
@@ -77,11 +77,12 @@ The table below highlights how the core 3-asset mixed portfolio reacted across d
 | **Maximum Drawdown (MDD)** | **-22.63%** | -14.41% | -21.86% |
 | **95% Daily VaR** | **-1.12%** | -2.75% | -1.35% |
 | **95% Expected Shortfall (ES)** | **-1.68%** | - | - |
+*Note: A dash indicates a metric not reported in the current analysis.*
 
 *Standalone Asset Vulnerability (Full-Period MDD reference):* SPY: **-33.72%** | GLD: **-22.00%** | TLT: **-48.35%**
 
 ### 2. Comparative Portfolio Performance
-The table below maps the complete progression from the baseline portfolio to asset universe expansion and dynamic algorithmic optimization:
+The table below compares portfolio performance across the baseline, extended fixed, and dynamic inverse-volatility allocation strategies.
 
 | Portfolio Architecture | Annualized Return | Annualized Volatility | Maximum Drawdown (MDD) | 95% Daily VaR | 95% Daily ES |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -91,21 +92,21 @@ The table below maps the complete progression from the baseline portfolio to ass
 
 ---
 
-## Advanced Algorithmic & Macro Diagnostics
+## Empirical Findings and Risk Diagnostics
 
 ### 1. The Asset Universe Expansion Trade-off
 Adding concentrated exposure to the high-volatility growth stock **PLTR** and the industrial precious-metal ETF **SLV** increased the portfolio’s annualized return by **5.10 percentage points** relative to the baseline over the observed sample. However, this higher return was accompanied by materially greater downside risk: Maximum Drawdown deteriorated from **-22.63% to -29.03%**, while 95% Expected Shortfall became more negative, moving from -1.68% to -2.02%, indicating greater tail-loss severity. The result illustrates the return–risk trade-off created by adding concentrated satellite exposures to an otherwise diversified portfolio.
 
 ### 2. Dynamic Tail-Risk Mitigation via Inverse-Volatility Allocation
-Transitioning from a static asset mix to a dynamic inverse-volatility allocation reduced the influence of assets experiencing elevated realized volatility. Relative to the Extended Fixed Portfolio, the strategy improved Maximum Drawdown by **3.28 percentage points**, from **-29.03% to -25.75%**, and reduced 95% Expected Shortfall from **-2.02% to -1.73%**. These results indicate partial tail-risk mitigation over the observed sample, although the strategy did not eliminate drawdown risk and should not be interpreted as evidence of universal outperformance.
+Transitioning from a static asset mix to a dynamic inverse-volatility allocation reduced the influence of assets experiencing elevated realized volatility. Relative to the Extended Fixed Portfolio, the strategy improved Maximum Drawdown by **3.28 percentage points**, from **-29.03% to -25.75%**, and improved 95% Expected Shortfall from **-2.02% to -1.73%**, indicating a reduction in tail-loss severity. These results indicate partial tail-risk mitigation over the observed sample, although the strategy did not eliminate drawdown risk and should not be interpreted as evidence of universal outperformance.
 
-### 3. The 2020 Pandemic Shock: Classic Non-Linear Diversification
+### 3. Portfolio Diversification during the COVID-19 Shock
 During the COVID-19 liquidity shock, SPY experienced a drawdown of more than 33%. Within the selected stress window, the inclusion of long-duration Treasuries and gold reduced the baseline portfolio’s drawdown to **-14.41%**, despite annualized volatility rising to **24.43%**. The result is consistent with the diversification benefit observed when equity returns diverged from defensive asset returns during parts of the crisis period.
 
-### 4. The 2022 Inflationary Regime: Structural Correlation Breakdown
+### 4. Changing Stock–Bond Correlations in 2022
 The asset allocation framework faced its most critical vulnerability during the 2022 monetary tightening cycle. The **60-day rolling correlation** analysis showed that the relationship between SPY and TLT was time-varying. During parts of the sample, the correlation was materially negative, reaching approximately **-0.4 to -0.6**, whereas it moved toward positive territory and reached approximately **+0.3** during the 2022 tightening regime. As equities and long-duration bonds declined concurrently during the tightening cycle, the diversification benefit of the baseline allocation weakened. The portfolio recorded a **2022 period return of -15.96%** and a **Maximum Drawdown of -21.86%**, illustrating the vulnerability of static stock-bond diversification when inflation and interest-rate shocks affect both asset classes simultaneously.
 
-### 5. Risk Non-Stationarity & Volatility Clustering
+### 5. Time-Varying Risk and Volatility Dynamics
 The **60-day rolling volatility** analysis illustrates that realized portfolio risk varied substantially over time rather than remaining constant throughout the sample. The historical returns show distinct risk patterns: short-lived, explosive spikes during sudden liquidity events (2020) versus persistent, elevated risk plateaus during fundamental macroeconomic regime shifts (2022). This illustrates why Expected Shortfall can provide additional information beyond VaR by capturing the average severity of losses once the VaR threshold has been exceeded. The result is conceptually consistent with the broader regulatory shift from VaR toward Expected Shortfall in the Basel market-risk framework, although this project uses a simplified 95% historical implementation rather than the full regulatory specification.
 
 ---

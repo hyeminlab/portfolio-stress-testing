@@ -9,6 +9,7 @@ A quantitative finance research project examining the resilience of multi-asset 
 - Dynamic inverse-volatility allocation (weights lagged by one trading day) reduced maximum drawdown by 3.10 percentage points and 95% Expected Shortfall from -2.04% to -1.78% relative to the extended fixed portfolio, with a similar annualized return (13.39% vs. 13.79%) and lower volatility (12.94% vs. 14.59%).
 - The 2022 monetary tightening cycle weakened stock-bond diversification: the baseline portfolio returned -16.76% with a maximum drawdown of -21.86%.
 - Historical Expected Shortfall provided complementary insights into the severity of tail losses beyond VaR.
+
 ---
 
 ## Research Motivation
@@ -40,9 +41,10 @@ The framework compares three portfolio allocation strategies:
    - Fixed Income (Defensive): TLT (iShares 20+ Year Treasury Bond ETF) — 30%
 2. **Extended Fixed Portfolio (5 Assets):** Expanded universe to capture idiosyncratic growth and industrial commodities.
    - SPY (30%) / PLTR (10%) / GLD (20%) / SLV (10%) / TLT (30%)
+3. **Dynamic Inverse-Volatility Portfolio (5 Assets):** Portfolio weights are adjusted using the inverse of each asset’s trailing 60-day realized volatility, such that lower-volatility assets receive larger allocations and higher-volatility assets receive smaller allocations ($\omega_{i,t} \propto 1/\sigma_{i,t-1}$).
 
 Fixed-weight portfolios are rebalanced to their target weights daily (constant-mix assumption).
-3. **Dynamic Inverse-Volatility Portfolio (5 Assets):** Portfolio weights are adjusted using the inverse of each asset’s trailing 60-day realized volatility, such that lower-volatility assets receive larger allocations and higher-volatility assets receive smaller allocations ($\omega_{i,t} \propto 1/\sigma_{i,t}$).
+
 ---
 
 ## Methodology & Core Metrics

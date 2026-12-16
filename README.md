@@ -135,7 +135,6 @@ The **60-day rolling volatility** analysis illustrates that realized portfolio r
 ### 1. Individual Asset Performance and Drawdowns
 
 ![SPY Stock Price](./images/no1.SPY_stock_price.png)
-![Cumulative Returns Comparison](./images/no2.cumulative_returns_comparison.png)
 ![Drawdown Comparison](./images/no3.drawdown_comparison.png)
 
 ### 2. Stock–Bond Correlation Dynamics

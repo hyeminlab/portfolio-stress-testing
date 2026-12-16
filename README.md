@@ -147,7 +147,7 @@ The **60-day rolling volatility** analysis illustrates that realized portfolio r
 
 ### 4. Static vs Dynamic Inverse-Volatility Allocation
 
-![Static vs Dynamic Inverse-Volatility Allocation](./images/no.8static_portfolio_vs_dyanmic_risk_parity)
+![Static vs Dynamic Inverse-Volatility Allocation](./images/images/no8.static_portfolio_vs_dyanmic_risk_parity.jpeg)
 ---
 ## Limitations
 
